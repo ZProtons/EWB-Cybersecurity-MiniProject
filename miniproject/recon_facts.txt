@@ -1,0 +1,21 @@
+$ cat recon_facts.txt
+=== Passive recon facts about nmap.org (from whois.txt and dig.txt) ===
+Fact 1: Domain created 1999-01-18, registrar Dynadot, name servers
+        ns1-ns5.linode.com (Linode), expires 2032-01-18.
+        Misuse: attacker targets the registrar/DNS-provider account
+        (phishing, social engineering) to hijack the zone and redirect
+        nmap.org traffic to a malicious server.
+Fact 2: DNS zone is unsigned - no DNSSEC was seen in whois/dig output.
+        Misuse: on-path DNS spoofing or cache poisoning can redirect
+        visitors to a fake site impersonating nmap.org.
+Fact 3: MX record points at gmail.com - nmap.org mail is handled by Google.
+        Misuse: attacker targets the admin mailboxes, or spoofs mail
+        from the domain (SPF only authorizes Google).
+Fact 4: A record 50.116.1.184 (Linode) plus a TXT google-site-verification
+        token are published.
+        Misuse: bypass DNS and scan/attack the IP directly; the exposed
+        verification token can be reused to claim Google Search Console
+        ownership of the domain.
+Certificate transparency (Task 4.3): crt.sh was rate-limited (HTTP 429 on
+three attempts); a certspotter CT query returned 1 certificate issued to
+the apex nmap.org only - no subdomain names were found in certificates.

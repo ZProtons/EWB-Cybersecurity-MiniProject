@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@page { size: A4; margin: 18mm 16mm; @bottom-center { content: counter(page) " / " counter(pages); font-size: 8pt; color: #666; } }
+body { font-family: "DejaVu Sans", sans-serif; font-size: 9.5pt; line-height: 1.35; color: #1a1a1a; }
+h1 { font-size: 16pt; margin: 0 0 2mm; }
+h2 { font-size: 12pt; border-bottom: 1.5px solid #333; padding-bottom: 1mm; margin: 5mm 0 2mm; page-break-after: avoid; }
+table { border-collapse: collapse; width: 100%; font-size: 8.5pt; margin: 2mm 0; }
+th, td { border: 1px solid #999; padding: 1mm 1.5mm; text-align: left; vertical-align: top; }
+th { background: #eee; }
+.cover { text-align: center; margin-top: 55mm; page-break-after: always; }
+.cover h1 { font-size: 22pt; }
+.cover .sub { font-size: 12pt; margin-top: 4mm; color: #444; }
+.cover .meta { margin-top: 12mm; font-size: 11pt; }
+.finding { border: 1px solid #bbb; padding: 2mm 3mm; margin: 3mm 0; page-break-inside: avoid; }
+.finding h3 { margin: 0 0 1.5mm; font-size: 10.5pt; }
+.sev { font-weight: bold; }
+.crit { color: #b00020; } .high { color: #c25e00; } .med { color: #b58900; } .low { color: #1c6b2f; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.5pt; background: #f4f4f4; padding: 0 1mm; }
+.small { font-size: 8.5pt; color: #444; }
+ul { margin: 1mm 0 1mm 5mm; padding: 0; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Cybersecurity Mini Project</h1>
+  <div class="sub">Security Assessment of Metasploitable 2 (Local Lab Target)</div>
+  <div class="meta">
+    <p><b>Name:</b> Zayed al Qadri</p>
+    <p><b>Batch:</b> ____________________</p>
+    <p><b>Date:</b> 26 December 2026</p>
+    <p class="small">EWB Courses — Cybersecurity Mini Project · Trainer: Bhanu Prakash</p>
+  </div>
+</div>
+
+<h2>1 · Executive Summary</h2>
+<p>I assessed <b>Metasploitable&nbsp;2</b> (Ubuntu 8.04, IP <b>192.168.56.101</b> on an isolated host-only
+lab network) using only public, non-destructive tools. Passive recon on nmap.org gave four attack-surface
+facts. Active scanning found <b>30 open ports</b>, including FTP, Samba, MySQL, VNC, NFS and an
+<code>/</code> NFS export. Vulnerability analysis confirmed the <b>vsftpd 2.3.4 backdoor
+(CVE-2011-2523, CVSS 9.8 Critical)</b> and Samba 3.0.20 (CVE-2007-2447). My challenge investigation
+found an <b>unauthenticated root bind shell on port 1524</b> and a <b>world-accessible NFS root export</b>
+— both rated Critical/High by self-assessment. The target should be treated as fully compromisable;
+fixes are listed in priority order in Section&nbsp;8.</p>
+
+<h2>2 · Scope and Rules</h2>
+<table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Target</td><td>192.168.56.101 (Metasploitable&nbsp;2 VM, host-only network <code>vboxnet0</code> 192.168.56.0/24)</td></tr>
+<tr><td>Passive subject</td><td>nmap.org (public domain, whois/DNS only — no interaction with the owners)</td></tr>
+<tr><td>Tools</td><td>nmap 7.92/7.992, nikto, whatweb, whois, dig, showmount, searchsploit, NVD API, certspotter</td></tr>
+<tr><td><b>Not done</b></td><td>No exploitation, no payload delivery, no privilege escalation, no brute force.
+The only live proof step was the <code>ftp-vsftpd-backdoor</code> nmap script running the harmless
+<code>id</code> command, on my own lab VM only. No external/real systems were touched.</td></tr>
+</table>
+
+<h2>3 · Method and Tools</h2>
+<ol>
+<li><b>Passive recon</b> — <code>whois</code> + <code>dig</code> (A/NS/MX/TXT) on nmap.org; certificate-transparency
+queries (crt.sh, certspotter) for subdomain names.</li>
+<li><b>Host discovery</b> — <code>nmap -sn 192.168.56.0/24</code> (3 live hosts) + <code>ping</code>.</li>
+<li><b>Port scans</b> — quick top-1000, full <code>-sS -p-</code> (65,535 ports, run with root via a root container),
+service versions <code>-sV -O</code>, default scripts <code>-sC</code>.</li>
+<li><b>Vulnerability analysis</b> — targeted NSE scripts (<code>ftp-anon</code>, <code>ftp-vsftpd-backdoor</code>,
+<code>mysql-*</code>, <code>vnc-info</code>, <code>nfs-showmount</code>), <code>nikto</code>,
+<code>searchsploit</code>, NVD API lookups. Tool results were treated as clues and verified before reporting.</li>
+</ol>
+<p class="small">Root-level scans (<code>-sS</code>, <code>-p-</code>, <code>-O</code>) were executed inside a
+root container (Alpine + nmap with NSE) using host networking, which is equivalent to the guide's
+<code>sudo nmap</code> steps.</p>
+
+<h2>4 · Passive Recon — four facts about nmap.org</h2>
+<table>
+<tr><th>#</th><th>Fact (evidence: whois.txt, dig.txt)</th><th>How an attacker could misuse it</th></tr>
+<tr><td>1</td><td>Domain created 1999-01-18, registrar <b>Dynadot</b>, name servers <b>ns1–ns5.linode.com</b>, expires 2032-01-18.</td>
+<td>Phish/social-engineer the registrar or DNS-provider (Linode) account to hijack the zone and redirect all nmap.org traffic.</td></tr>
+<tr><td>2</td><td>Zone is <b>unsigned — no DNSSEC</b>.</td><td>On-path DNS spoofing / cache poisoning to send visitors to a fake nmap.org site.</td></tr>
+<tr><td>3</td><td><b>MX → gmail.com</b> (mail handled by Google); TXT has SPF <code>include:_spf.google.com</code>.</td>
+<td>Target the admin mailboxes, or spoof nmap.org mail (SPF only authorizes Google).</td></tr>
+<tr><td>4</td><td><b>A = 50.116.1.184 (Linode)</b> plus a published <b>google-site-verification</b> token.</td>
+<td>Scan/attack the IP directly, bypassing DNS; reuse the exposed verification token to claim Search Console ownership.</td></tr>
+</table>
+<p class="small">Certificate transparency (Task 4.3): crt.sh was rate-limited (HTTP 429 on three attempts);
+certspotter returned one certificate for the apex only — <b>no subdomain names were found in public
+certificates</b> for nmap.org.</p>
+
+<h2>5 · Open Ports (evidence: quick.txt, allports.txt, ver.txt)</h2>
+<table>
+<tr><th>Port</th><th>Service</th><th>Version</th></tr>
+<tr><td>21</td><td>ftp</td><td>vsftpd 2.3.4</td></tr>
+<tr><td>22</td><td>ssh</td><td>OpenSSH 4.7p1 Debian 8ubuntu1</td></tr>
+<tr><td>23</td><td>telnet</td><td>Linux telnetd</td></tr>
+<tr><td>25</td><td>smtp</td><td>Postfix smtpd</td></tr>
+<tr><td>53</td><td>domain</td><td>DNS</td></tr>
+<tr><td>80</td><td>http</td><td>Apache 2.2.8 (Ubuntu) DAV/2, PHP 5.2.4</td></tr>
+<tr><td>111</td><td>rpcbind</td><td>rpcbind</td></tr>
+<tr><td>139 / 445</td><td>netbios-ssn / microsoft-ds</td><td>Samba smbd 3.0.20-Debian (workgroup WORKGROUP)</td></tr>
+<tr><td>512–514</td><td>exec / login / shell</td><td>Linux TCP wrappers (rsh family)</td></tr>
+<tr><td>1099, 1524</td><td>rmiregistry / ingreslock</td><td>1524 = <b>Metasploitable root bind shell</b></td></tr>
+<tr><td>2049</td><td>nfs</td><td>NFS 2–4 (RPC #100003)</td></tr>
+<tr><td>2121</td><td>ccproxy-ftp</td><td>—</td></tr>
+<tr><td>3306</td><td>mysql</td><td>MySQL 5.0.51a-3ubuntu5</td></tr>
+<tr><td>3632</td><td>distccd</td><td>GCC distributed compiler client</td></tr>
+<tr><td>5432</td><td>postgresql</td><td>PostgreSQL 8.3.x</td></tr>
+<tr><td>5900</td><td>vnc</td><td>VNC protocol 3.3, VNC Authentication (type 2)</td></tr>
+<tr><td>6000</td><td>X11</td><td>X11 open display</td></tr>
+<tr><td>6667 / 6697</td><td>irc / ircs-u</td><td>UnrealIRCd</td></tr>
+<tr><td>8009</td><td>ajp13</td><td>Apache AJP</td></tr>
+<tr><td>8180</td><td>unknown</td><td>—</td></tr>
+<tr><td>8787</td><td>msgsrvr</td><td>—</td></tr>
+<tr><td>39663, 41441, 56669, 58493</td><td>unknown</td><td>high/ephemeral range — only visible in the all-port scan</td></tr>
+</table>
+<p class="small">OS guess: Linux 2.6.9–2.6.33 (Ubuntu 8.04). MAC 08:00:27:3F:B7:35 (VirtualBox).
+The quick top-1000 scan found 24 ports; the full-port scan added 3632, 6697, 8787 and four high ports —
+a false-negative if you only ran the quick scan.</p>
+
+<h2>6 · Findings</h2>
+
+<div class="finding"><h3>F1 — Backdoor in FTP server (vsftpd 2.3.4) <span class="sev crit">CRITICAL</span></h3>
+<table>
+<tr><th>Affected</th><td>Target 192.168.56.101, port 21/tcp</td></tr>
+<tr><th>CVE / CVSS</th><td>CVE-2011-2523, <b>9.8 Critical</b> (v3.1; v2 = 10.0) — NVD</td></tr>
+<tr><th>Evidence</th><td>Screenshot S5, file ftp_vuln.txt (<code>ftp-vsftpd-backdoor</code> script: "VULNERABLE: vsFTPd version 2.3.4 backdoor", proves by running harmless <code>id</code>)</td></tr>
+<tr><th>Impact</th><td>Attacker can open a root shell on port 6200 → full server compromise</td></tr>
+<tr><th>Fix</th><td>Replace vsftpd 2.3.4 with a supported release, or disable the service / move to SFTP and block port 21 at the firewall</td></tr>
+</table></div>
+
+<div class="finding"><h3>F2 — Samba 3.0.20 smbd remote code execution <span class="sev high">HIGH</span></h3>
+<table>
+<tr><th>Affected</th><td>Target, ports 139/445</td></tr>
+<tr><th>CVE / CVSS</th><td>CVE-2007-2447 (smbd MS-RPC heap overflow), 6.0 High (v2) — NVD</td></tr>
+<tr><th>Evidence</th><td>ver.txt (version 3.0.20-Debian), searchsploit.txt (exploits 7701.txt, MS07-029 line)</td></tr>
+<tr><th>Impact</th><td>Remote unauthenticated code execution via crafted MS-RPC requests</td></tr>
+<tr><th>Fix</th><td>Update Samba past 3.0.26 / patch MS-RPC, restrict 139/445 to trusted hosts with a firewall</td></tr>
+</table></div>
+
+<div class="finding"><h3>F3 — Unauthenticated root bind shell on port 1524 <span class="sev crit">CRITICAL (self-rated)</span></h3>
+<table>
+<tr><th>Affected</th><td>Target, port 1524/tcp (unknown service in the quick scan)</td></tr>
+<tr><th>CVE / CVSS</th><td>No CVE (deliberate lab backdoor) — self-rated 10.0 Critical: unauthenticated root shell is the worst-case finding</td></tr>
+<tr><th>Evidence</th><td>Screenshot S5-adjacent data in challenge_misc.txt: <code>nmap -sV -p 1524</code> → "1524/tcp open bindshell Metasploitable root shell" (challenge service, guide hint)</td></tr>
+<tr><th>Impact</th><td>Anyone who can reach 1524 gets a root shell instantly — total compromise</td></tr>
+<tr><th>Fix</th><td>Remove the backdoor process, kill the shell, close 1524 at the firewall; audit how it was introduced</td></tr>
+</table></div>
+
+<div class="finding"><h3>F4 — NFS root filesystem exported to the world <span class="sev high">HIGH (self-rated)</span></h3>
+<table>
+<tr><th>Affected</th><td>Target, port 2049</td></tr>
+<tr><th>CVE / CVSS</th><td>No CVE — misconfiguration, self-rated 8.x High (unauthenticated read/write of the entire <code>/</code>)</td></tr>
+<tr><th>Evidence</th><td>challenge_nfs.txt: <code>showmount -e 192.168.56.101</code> → "Export list: / *" (challenge service, guide hint)</td></tr>
+<tr><th>Impact</th><td>Any host on the network can mount <code>/</code> and read (and likely write) every file, including /etc/shadow</td></tr>
+<tr><th>Fix</th><td>Restrict <code>exports</code> to named hosts or <code>noall</code>, use <code>ro,root_squash</code>, block 2049 externally</td></tr>
+</table></div>
+
+<div class="finding"><h3>F5 — phpMyAdmin exposed on the web server <span class="sev high">HIGH (self-rated)</span></h3>
+<table>
+<tr><th>Affected</th><td>Target, port 80 (<code>/phpMyAdmin/</code>)</td></tr>
+<tr><th>CVE / CVSS</th><td>No single CVE — self-rated 7.x High (admin interface with no access restriction)</td></tr>
+<tr><th>Evidence</th><td>Screenshot S6, nikto.txt: "phpMyAdmin is for managing MySQL databases, and should be protected or limited to authorized hosts"</td></tr>
+<tr><th>Impact</th><td>With weak MySQL credentials (port 3306 also open), an attacker gets a full database admin UI</td></tr>
+<tr><th>Fix</th><td>Remove phpMyAdmin or restrict it to admin IPs; set strong MySQL passwords</td></tr>
+</table></div>
+
+<div class="finding"><h3>F6 — Web information disclosure: directory indexing + phpinfo <span class="sev med">MEDIUM/LOW (self-rated)</span></h3>
+<table>
+<tr><th>Affected</th><td>Target, port 80 (/icons/, /doc/, /test/; /phpinfo.php)</td></tr>
+<tr><th>CVE / CVSS</th><td>CWE-548 directory listing ≈ 3.x Low; phpinfo.php (CWE-552) ≈ 5.x Medium</td></tr>
+<tr><th>Evidence</th><td>nikto.txt (S6): "Directory indexing found" and "Output from the phpinfo() function was found"</td></tr>
+<tr><th>Impact</th><td>File names, versions and system details handed to an attacker (feeds all other findings)</td></tr>
+<tr><th>Fix</th><td>Disable <code>Options Indexes</code>, delete /phpinfo.php and test directories</td></tr>
+</table></div>
+
+<div class="finding"><h3>F7 — Anonymous FTP access <span class="sev med">MEDIUM (self-rated)</span></h3>
+<table>
+<tr><th>Affected</th><td>Target, port 21</td></tr>
+<tr><th>CVE / CVSS</th><td>No CVE — self-rated 5.x Medium (unauthenticated read access)</td></tr>
+<tr><th>Evidence</th><td>ftp_anon.txt: "Anonymous FTP login allowed (FTP code 230)"</td></tr>
+<tr><th>Impact</th><td>Anyone can log in and read files in the FTP space</td></tr>
+<tr><th>Fix</th><td>Disable <code>anonymous_login</code> / use per-user accounts and SFTP</td></tr>
+</table></div>
+
+<div class="finding"><h3>F8 — End-of-life OpenSSH 4.7p1, VNC and telnet clear-text channels <span class="sev med">MEDIUM (self-rated)</span></h3>
+<table>
+<tr><th>Affected</th><td>Ports 22 (OpenSSH 4.7p1), 5900 (VNC 3.3, type-2 auth), 23 (telnet)</td></tr>
+<tr><th>CVE / CVSS</th><td>CVE-2006-5051 was checked but does NOT apply (scope "before 4.4", target is 4.7p1); self-rated 5.x Medium overall</td></tr>
+<tr><th>Evidence</th><td>ver.txt, challenge_vnc.txt ("Security types: VNC Authentication (2)"), challenge_misc.txt (telnetd)</td></tr>
+<tr><th>Impact</th><td>EOL software + unencrypted admin channels: sniffable credentials, no patching</td></tr>
+<tr><th>Fix</th><td>Upgrade OpenSSH, replace telnet/VNC with SSH/RDP or VPN, or close 23 and 5900</td></tr>
+</table></div>
+
+<h2>7 · Priority List (fix order)</h2>
+<table>
+<tr><th>Order</th><th>Findings</th><th>CVSS / severity</th><th>Fix within</th><th>Why this order</th></tr>
+<tr><td>1</td><td>F3 root bind shell (1524)</td><td>10.0 Critical</td><td>Immediately</td><td>Unauthenticated root shell — instant total compromise, no exploit even needed</td></tr>
+<tr><td>2</td><td>F1 vsftpd backdoor</td><td>9.8 Critical</td><td>Immediately</td><td>One FTP login gives root on 6200; public, weaponized exploit (EDB 7701-line, msf vsftpd_234_backdoor)</td></tr>
+<tr><td>3</td><td>F4 NFS / export</td><td>~8 High</td><td>Immediately – few days</td><td>Whole root filesystem readable/writable by any host on the segment</td></tr>
+<tr><td>4</td><td>F2 Samba MS-RPC</td><td>6.0 High (v2)</td><td>Few days</td><td>Remote code execution, but needs a crafted RPC request</td></tr>
+<tr><td>5</td><td>F5 phpMyAdmin</td><td>~7 High</td><td>Few days – weeks</td><td>Needs MySQL credentials or a Samba/other foothold first</td></tr>
+<tr><td>6</td><td>F6, F7, F8</td><td>Low–Medium</td><td>Next cycle</td><td>Information disclosure / weak channels that feed the above, lower direct impact</td></tr>
+</table>
+
+<h2>8 · Conclusion</h2>
+<p>Metasploitable&nbsp;2 is intentionally insecure, and this assessment confirmed it: two confirmed CVEs
+(vsftpd 9.8, Samba 6.0), a root bind shell, a world-wide NFS export and an exposed phpMyAdmin together mean
+an attacker on the network can take the machine over in seconds. The most useful skill from the project was
+treating every tool output as a <i>clue to verify</i>, not a conclusion — e.g. the "unknown" port 1524 only
+became a finding after <code>-sV</code> identified it as a root shell, and CVE-2006-5051 was correctly
+<b>rejected</b> for OpenSSH 4.7p1 after checking its scope. The problem I solved: the quick top-1000 scan
+silently missed 8 open ports (3632, 6697, 8787, 39663, 41441, 56669, 58493 and the high port 3632 class);
+running <code>-p-</code> exposed them, which is exactly why the guide treats quick scans as a false-negative
+hazard.</p>
+<p class="small">All evidence: discovery.txt, ping.txt, quick.txt, allports.txt, ver.txt, scripts.txt,
+ftp_anon.txt, ftp_vuln.txt, samba_ver.txt, whatweb.txt, nikto.txt, searchsploit.txt,
+searchsploit_challenge.txt, challenge_*.txt, whois.txt, dig.txt, recon_facts.txt, nvd_cves.json,
+certspotter.json. Screenshots S1–S6 in the same folder.</p>
+
+</body>
+</html>

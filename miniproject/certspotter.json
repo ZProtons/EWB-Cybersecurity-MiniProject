@@ -1,0 +1,13 @@
+[
+	{
+		"id": "18439959202",
+		"tbs_sha256": "30f9ebebb5e652e7abab0b46cf92664ea6e777cde673926e8f5e7fa7b2d75585",
+		"cert_sha256": "4cbf88e0e4f91f5cd45bbfdd217dcf24c913e6e23c684d3d467dc4d6c3e2e3f7",
+		"pubkey_sha256": "88f98a758b37f72fc14e8c956d18d76bd897c9459472173d0240e5f5df4812a1",
+		"not_before": "2026-11-17T10:05:53Z",
+		"not_after": "2027-02-15T10:05:52Z",
+		"ca": false,
+		"server_auth": true,
+		"revoked": false
+	}
+]

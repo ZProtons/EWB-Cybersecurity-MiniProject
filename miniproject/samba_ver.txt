@@ -1,0 +1,12 @@
+# Nmap 7.92 scan initiated Sat Dec 26 00:48:55 2026 as: nmap -sV -p 445 --script smb-os-discovery -oN samba_ver.txt 192.168.56.101
+Nmap scan report for 192.168.56.101
+Host is up (0.00019s latency).
+
+PORT    STATE SERVICE     VERSION
+445/tcp open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+
+Host script results:
+|_smb-os-discovery: ERROR: Script execution failed (use -d to debug)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Sat Dec 26 00:49:02 2026 -- 1 IP address (1 host up) scanned in 6.28 seconds

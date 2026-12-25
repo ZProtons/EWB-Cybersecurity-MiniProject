@@ -1,0 +1,8 @@
+# Nmap 7.92 scan initiated Sat Dec 26 00:46:20 2026 as: nmap -sn -oN discovery.txt 192.168.56.0/24
+Nmap scan report for alsarim (192.168.56.1)
+Host is up (0.00016s latency).
+Nmap scan report for 192.168.56.100
+Host is up (0.000042s latency).
+Nmap scan report for 192.168.56.101
+Host is up (0.00011s latency).
+# Nmap done at Sat Dec 26 00:46:23 2026 -- 256 IP addresses (3 hosts up) scanned in 3.13 seconds

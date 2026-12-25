@@ -1,0 +1,19 @@
+# Nmap 7.92 scan initiated Sat Dec 26 00:52:32 2026 as: nmap -sV -p 3306 --script=mysql-empty-password,mysql-info -oN challenge_mysql.txt 192.168.56.101
+Nmap scan report for 192.168.56.101
+Host is up (0.00023s latency).
+
+PORT     STATE SERVICE VERSION
+3306/tcp open  mysql   MySQL 5.0.51a-3ubuntu5
+| mysql-info: 
+|   Protocol: 10
+|   Version: 5.0.51a-3ubuntu5
+|   Thread ID: 12
+|   Capabilities flags: 43564
+|   Some Capabilities: Support41Auth, ConnectWithDatabase, SupportsTransactions, SupportsCompression, LongColumnFlag, Speaks41ProtocolNew, SwitchToSSLAfterHandshake
+|   Status: Autocommit
+|_  Salt: t`eXj/GZk.A<H5mId=Al
+| mysql-empty-password: 
+|_  root account has empty password
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Sat Dec 26 00:52:32 2026 -- 1 IP address (1 host up) scanned in 0.17 seconds

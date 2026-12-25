@@ -1,0 +1,49 @@
+{
+  "CVE-2011-2523": {
+    "id": "CVE-2011-2523",
+    "scores": [
+      {
+        "version": "3.1",
+        "score": 9.8,
+        "severity": "CRITICAL"
+      },
+      {
+        "version": "2.0",
+        "score": 10.0,
+        "severity": null
+      }
+    ],
+    "desc": "vsftpd 2.3.4 downloaded between 20110630 and 20110703 contains a backdoor which opens a shell on port 6200/tcp.",
+    "refs": [
+      "http://packetstormsecurity.com/files/162145/vsftpd-2.3.4-Backdoor-Command-Execution.html",
+      "https://access.redhat.com/security/cve/cve-2011-2523",
+      "https://packetstormsecurity.com/files/102745/VSFTPD-2.3.4-Backdoor-Command-Execution.html",
+      "https://security-tracker.debian.org/tracker/CVE-2011-2523",
+      "https://vigilance.fr/vulnerability/vsftpd-backdoor-in-version-2-3-4-10805"
+    ],
+    "applies_to": "vsftpd 2.3.4 (port 21) - backdoor"
+  },
+  "CVE-2007-2447": {
+    "id": "CVE-2007-2447",
+    "scores": [
+      {
+        "version": "2.0",
+        "score": 6.0,
+        "severity": null
+      }
+    ],
+    "desc": "The MS-RPC functionality in smbd in Samba 3.0.0 through 3.0.25rc3 allows remote attackers to execute arbitrary commands via shell metacharacters involving the (1) SamrChangePassword function, when the \"username map script\" smb.conf option is enabled, and allows remote authenticated users to execute commands via shell metacharacters involving other MS-RPC functions in the (2) remote printer and (3) file share management.",
+    "refs": [
+      "http://docs.info.apple.com/article.html?artnum=306172",
+      "http://h20000.www2.hp.com/bizsupport/TechSupport/Document.jsp?lang=en&cc=us&objectID=c01067768",
+      "http://h20000.www2.hp.com/bizsupport/TechSupport/Document.jsp?lang=en&cc=us&objectID=c01078980",
+      "http://labs.idefense.com/intelligence/vulnerabilities/display.php?id=534",
+      "http://lists.apple.com/archives/security-announce//2007/Jul/msg00004.html"
+    ],
+    "applies_to": "Samba 3.0.20 smbd MS-RPC (port 445) - heap overflow / remote code execution"
+  },
+  "_notes": {
+    "CVE-2006-5051": "Checked for OpenSSH, but NVD scope is 'before 4.4'; target runs OpenSSH 4.7p1, so NOT applicable.",
+    "challenge_services": "No NVD CVEs apply to the 1524 root bind shell, 2049 NFS, 3306 MySQL 5.0.51a or 5900 VNC findings; these are self-rated per the project rule."
+  }
+}

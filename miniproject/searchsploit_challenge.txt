@@ -1,0 +1,196 @@
+$ searchsploit mysql 5.0
+---------------------------------------------- ---------------------------------
+ Exploit Title                                |  Path
+---------------------------------------------- ---------------------------------
+[01;31m[KMySQL[m[K 4.1.18/[01;31m[K5.0[m[K.20 - Local/Remote Informatio | linux/remote/1742.c
+[01;31m[KMySQL[m[K 4.1/[01;31m[K5.0[m[K - Authentication Bypass         | multiple/remote/24250.pl
+[01;31m[KMySQL[m[K 4.1/[01;31m[K5.0[m[K - Zero-Length Password Authenti | multiple/remote/311.pl
+[01;31m[KMySQL[m[K 4.x/[01;31m[K5.0[m[K (Linux) - User-Defined Function | linux/local/1518.c
+[01;31m[KMySQL[m[K 4.x/[01;31m[K5.0[m[K (Windows) - User-Defined Functi | windows/remote/3274.txt
+[01;31m[KMySQL[m[K [01;31m[K5.0[m[K.18 - Query Logging Bypass           | linux/remote/27326.txt
+[01;31m[KMySQL[m[K [01;31m[K5.0[m[K.20 - COM_TABLE_DUMP Memory Leak/Rem | linux/remote/1741.c
+[01;31m[KMySQL[m[K [01;31m[K5.0[m[K.45 - 'Alter' Denial of Service      | multiple/dos/4615.txt
+[01;31m[KMySQL[m[K [01;31m[K5.0[m[K.45 - (Authenticated) COM_CREATE_DB  | multiple/dos/9085.txt
+[01;31m[KMySQL[m[K [01;31m[K5.0[m[K.75 - 'sql_parse.cc' Multiple Format | linux/dos/33077.c
+[01;31m[KMySQL[m[K [01;31m[K5.0[m[K.x - IF Query Handling Remote Denial | linux/dos/30020.txt
+[01;31m[KMySQL[m[K [01;31m[K5.0[m[K.x - Single Row SubSelect Remote Den | linux/dos/29724.txt
+[01;31m[KMySQL[m[K < 5.6.35 / < 5.7.17 - Integer Overflow  | multiple/dos/41954.py
+[01;31m[KMySQL[m[K < 5.6.35 / < 5.7.17 - Integer Overflow  | multiple/dos/41954.py
+[01;31m[KMySQL[m[K MaxDB Webtool 7.[01;31m[K5.0[m[K0.23 - Remote Stack  | windows/remote/960.c
+Oracle [01;31m[KMySQL[m[K < 5.1.49 - 'DDL' Statements Deni | linux/dos/34522.txt
+Oracle [01;31m[KMySQL[m[K < 5.1.49 - 'WITH ROLLUP' Denial  | multiple/dos/15467.txt
+Oracle [01;31m[KMySQL[m[K < 5.1.49 - Malformed 'BINLOG' Ar | linux/dos/34521.txt
+Oracle [01;31m[KMySQL[m[K < 5.1.50 - Privilege Escalation  | multiple/remote/34796.txt
+Symantec Web Gateway [01;31m[K5.0[m[K.3.18 - Blind SQL Inj | php/webapps/20044.txt
+---------------------------------------------- ---------------------------------
+Shellcodes: No Results
+
+$ searchsploit vnc
+---------------------------------------------- ---------------------------------
+ Exploit Title                                |  Path
+---------------------------------------------- ---------------------------------
+AMX Corp. [01;31m[KVNC[m[K ActiveX Control - 'Amx[01;31m[KVnc[m[K.dll 1 | windows/remote/4123.html
+Chicken of the [01;31m[KVNC[m[K 2.0 - 'NULL-pointer' Remot | osx/dos/3257.php
+Echo[01;31m[KVNC[m[K Viewer - Remote Denial of Service     | windows/dos/27292.py
+QEMU 0.9 / KVM 36/79 - [01;31m[KVNC[m[K Server Remote Deni | linux/dos/32675.py
+Real[01;31m[KVNC[m[K - Authentication Bypass (Metasploit)  | windows/remote/17719.rb
+Real[01;31m[KVNC[m[K 3.3.7 - Client Buffer Overflow (Metas | windows/remote/16489.rb
+Real[01;31m[KVNC[m[K 4.1.0 < 4.1.1 - [01;31m[KVNC[m[K Null Authenticati | multiple/remote/1791.patch
+Real[01;31m[KVNC[m[K 4.1.0 < 4.1.1 - [01;31m[KVNC[m[K Null Authenticati | multiple/remote/1794.pm
+Real[01;31m[KVNC[m[K 4.1.0 < 4.1.1 - [01;31m[KVNC[m[K Null Authenticati | multiple/remote/1799.txt
+Real[01;31m[KVNC[m[K 4.1.0/4.1.1 - Authentication Bypass   | windows/remote/36932.py
+Real[01;31m[KVNC[m[K 4.1.2 - '[01;31m[Kvnc[m[Kviewer.exe' RFB Protocol  | windows/dos/7943.py
+Real[01;31m[KVNC[m[K 4.1.3 - 'ClientCutText' Message Remot | windows/dos/33924.py
+Real[01;31m[KVNC[m[K Server 4.0 - Remote Denial of Service | windows/dos/24412.c
+Real[01;31m[KVNC[m[K Windows Client 4.1.2 - Remote Denial  | windows/dos/6181.php
+SmartCode ServerX [01;31m[KVNC[m[K Server ActiveX 1.1.5.0  | windows/dos/14634.txt
+SmartCode [01;31m[KVNC[m[K Manager 3.6 - 'sc[01;31m[Kvnc[m[Kctrl.dll' D | windows/dos/3873.html
+Sun SunPCi II [01;31m[KVNC[m[K Software 2.3 - Password Dis | unix/local/21592.c
+Thin[01;31m[KVNC[m[K 1.0b1 - Authentication Bypass         | windows/remote/47519.py
+Tight[01;31m[KVNC[m[K - Authentication Failure Integer Ove | windows/dos/8024.py
+Tight[01;31m[KVNC[m[K 2.8.83 - Control Pipe Manipulation   | multiple/local/52322.c
+Ultr@[01;31m[KVNC[m[K 1.0.1 - 'client Log::ReallyPrint' Bu | windows/dos/1643.c
+Ultr@[01;31m[KVNC[m[K 1.0.1 - 'client Log::ReallyPrint' Re | windows/remote/1664.py
+Ultr@[01;31m[KVNC[m[K 1.0.1 - [01;31m[KVNC[m[KLog::ReallyPrint Remote B | windows/dos/1642.c
+Ultra[01;31m[KVNC[m[K 1.0.1 - Client Buffer Overflow (Meta | windows/remote/16490.rb
+Ultra[01;31m[KVNC[m[K 1.0.1 - Multiple Remote Error Loggin | windows/remote/27568.py
+Ultra[01;31m[KVNC[m[K 1.0.1 - Multiple Remote Error Loggin | windows/remote/27569.txt
+Ultra[01;31m[KVNC[m[K 1.0.2 Client - '[01;31m[Kvnc[m[Kviewer.exe' Remot | windows/remote/18666.rb
+Ultra[01;31m[KVNC[m[K 1.0.8.2 - DLL Loading Arbitrary Code | windows/remote/34542.c
+Ultra[01;31m[KVNC[m[K Launcher 1.2.2.4 - 'Path' Denial of  | windows/dos/46703.py
+Ultra[01;31m[KVNC[m[K Launcher 1.2.4.0 - 'Password' Denial | windows/dos/48290.py
+Ultra[01;31m[KVNC[m[K Launcher 1.2.4.0 - 'RepeaterHost' De | windows/dos/48288.py
+Ultra[01;31m[KVNC[m[K Viewer 1.2.2.4 - '[01;31m[KVNC[m[K Server' Denial | windows/dos/46702.py
+Ultra[01;31m[KVNC[m[K Viewer 1.2.4.0 - '[01;31m[KVNC[m[KServer' Denial  | windows/dos/48291.py
+Ultra[01;31m[KVNC[m[K/Tight[01;31m[KVNC[m[K (Multiple [01;31m[KVNC[m[K Clients) - Mu | windows/dos/7990.py
+Vino [01;31m[KVNC[m[K Server 3.7.3 - Persistent Denial of  | linux/dos/28338.txt
+[01;31m[KVNC[m[K Keyboard - Remote Code Execution (Metaspl | multiple/remote/37598.rb
+Win[01;31m[KVNC[m[K Web Server 3.3.3r7 - GET Overflow (Met | windows/remote/16491.rb
+---------------------------------------------- ---------------------------------
+Shellcodes: No Results
+
+$ searchsploit irc
+---------------------------------------------- ---------------------------------
+ Exploit Title                                |  Path
+---------------------------------------------- ---------------------------------
+0[01;31m[Kirc[m[K-client 1345 build20060823 - Denial of Se | windows/dos/3547.c
+Adobe SVG Viewer 3.0 - C[01;31m[Kirc[m[Kle Transform Remot | windows/dos/34151.txt
+A[01;31m[KirC[m[Kontrol 1.4.2 - PreAuth Remote Code Execut | hardware/webapps/48541.py
+A[01;31m[Kirc[m[Krack-NG 0.7 - 'Specially Crafted 802.11 P | linux/remote/3724.c
+A[01;31m[Kirc[m[Krack-NG Tools svn r1675 - Remote Heap Buf | multiple/dos/12217.py
+Anope [01;31m[KIRC[m[K Services With bs_fantasy_ext 1.2.0- | windows/remote/7706.mrc
+Ayman Akt [01;31m[KIRC[m[KIT 0.3.1 - Invite Message Remote | linux/dos/21537.c
+BitchX [01;31m[KIRC[m[K Client 1.0 c17 - DNS Buffer Overfl | unix/remote/20490.c
+BitchX [01;31m[KIRC[m[K Client 75p1/75p3/1.0 c16 - '/INVIT | linux/remote/20060.c
+BNC 2.2.4/2.4.6/2.4.8 - [01;31m[KIRC[m[K Proxy Buffer Over | unix/remote/20394.c
+BNC 2.2.4/2.4.6/2.4.8 - [01;31m[KIRC[m[K Proxy Buffer Over | unix/remote/20395.c
+C[01;31m[KirC[m[KarLife SCADA 4.3.0 - Credential Disclosur | hardware/webapps/45384.py
+Crackalaka [01;31m[KIRC[m[K Server 1.0.8 - Remote Denial o | linux/dos/23943.txt
+DALnet Bahamut [01;31m[KIRC[m[Kd 4.6.5 - 'SUMMON' Remote B | linux/remote/20043.c
+Dana [01;31m[KIRC[m[K 1.3 - Remote Buffer Overflow (PoC)   | windows/dos/5817.pl
+Dana [01;31m[KIRC[m[K 1.4a - Remote Buffer Overflow        | windows/remote/6302.pl
+eMule 0.42d - [01;31m[KIRC[m[K Remote Buffer Overflow      | windows/remote/175.pl
+Enthrallweb eClassifieds - 'd[01;31m[Kirc[m[Kat.asp?cid' S | asp/webapps/29119.txt
+Finjan SurfinGate 7.0 - '.ASCII' File Extensi | linux/remote/25820.txt
+FiSH-irssi 0.99 - Evil [01;31m[Kirc[m[Kd Buffer Overflow   | linux/remote/17181.pl
+Gamespy 3d 2.62/2.63 - [01;31m[KIRC[m[K Client Remote Buff | linux/dos/23200.txt
+Great C[01;31m[Kirc[m[Kle Associates Majordomo 1.94.4 - Lo | linux/local/19698.txt
+Hexchat [01;31m[KIRC[m[K Client 2.11.0 - CAP LS Handling B | multiple/dos/39657.py
+Hexchat [01;31m[KIRC[m[K Client 2.11.0 - Directory Travers | multiple/local/39656.py
+Hybrid [01;31m[KIrc[m[Kd 5.0.3 p7 - Remote Buffer Overflow | multiple/remote/19459.txt
+Hydra[01;31m[KIrc[m[K 0.3.164 - Remote Denial of Service   | windows/dos/6201.html
+[01;31m[Kirc[m[Kd-hybrid 7.0.1 / [01;31m[Kirc[m[Kd-ratbox 1.5.1/2.0 - S | linux/dos/24222.c
+[01;31m[Kirc[m[Kd-hybrid 8.0.5 - Denial of Service         | linux/dos/24951.pl
+[01;31m[KIrc[m[KDelphi Daemon Server - Denial of Service   | windows/dos/14266.pl
+[01;31m[KIRC[m[Knet [01;31m[KIRC[m[KD 2.10 - Local Buffer Overflow      | linux/dos/23239.c
+Jinais [01;31m[KIRC[m[K Server 0.1.8 - Null Pointer (PoC)  | multiple/dos/11855.c
+Joomla! Component [01;31m[KIRC[m[Km Basic - SQL Injection  | php/webapps/9812.txt
+konversation [01;31m[Kirc[m[K client 0.15 - Multiple Vulne | linux/remote/25054.txt
+Ks[01;31m[KIRC[m[K 1.3.12 - 'PRIVMSG' Remote Buffer Overfl | linux/dos/3023.c
+KV[01;31m[KIrc[m[K 3.4.0 - Virgo Remote Format String (PoC | windows/dos/6832.html
+KV[01;31m[KIrc[m[K 3.4.2 Shiny - URI handler Remote Comman | windows/remote/7181.html
+KV[01;31m[KIrc[m[K 4.0 - '\r' Carriage Return in DCC Hand | linux/remote/34385.txt
+Legend Perl [01;31m[KIRC[m[K Bot - Remote Code Execution   | multiple/remote/36836.py
+Legend Perl [01;31m[KIRC[m[K Bot - Remote Code Execution ( | multiple/remote/38973.rb
+libvirt - 'v[01;31m[KirC[m[KonnectListAllInterfaces' Metho | linux/dos/38622.txt
+methane [01;31m[KIRC[m[Kd 0.1.1 - Remote Format String     | linux/dos/22839.c
+Michael Sandrof [01;31m[KIrc[m[KII 4.4-7 - Remote Buffer O | linux/remote/19801.c
+Microsoft Internet Explorer 6 - URI Handler R | windows/remote/21803.txt
+m[01;31m[KIRC[m[K - 'projects.php' Cross-Site Scripting    | php/webapps/37633.txt
+m[01;31m[KIRC[m[K - [01;31m[KIRC[m[K URL Buffer Overflow (Metasploit)   | windows/remote/16530.rb
+M[01;31m[KIRC[m[K 2.x/3.x/4.x/5.x - Nick Buffer Overflow   | windows/remote/21274.c
+m[01;31m[KIRC[m[K 6.0 - Scripting ASCTime Buffer Overflow  | windows/remote/21759.txt
+m[01;31m[KIRC[m[K 6.1 - 'DCC SEND' Buffer Overflow (1)     | windows/dos/23240.pl
+m[01;31m[KIRC[m[K 6.1 - 'DCC SEND' Buffer Overflow (2)     | windows/dos/23241.pl
+m[01;31m[KIRC[m[K 6.1 - '[01;31m[KIRC[m[K' Protocol Remote Buffer Overf | windows/remote/112.c
+m[01;31m[KIRC[m[K 6.1 - DCC Get Dialog Denial of Service   | windows/dos/23602.txt
+m[01;31m[KIRC[m[K 6.34 - PRIVMSG Handling Stack Buffer Ove | windows/remote/16422.rb
+m[01;31m[KIRC[m[K 6.34 - Remote Buffer Overflow            | windows/remote/6666.pl
+m[01;31m[KIRC[m[K 6.34 - Remote Buffer Overflow (PoC)      | windows/dos/6654.pl
+m[01;31m[KIRC[m[K < 7.55 - 'Custom URI Protocol Handlers'  | windows/remote/46392.txt
+Multiple Routers - '[01;31m[KIRC[m[K Request' Disconnect D | hardware/dos/1551.txt
+National Instruments C[01;31m[Kirc[m[Kuit Design Suite 14. | windows/local/47490.txt
+ng[01;31m[KIRC[m[Kd 0.6/0.7/0.8 - Remote Buffer Overflow   | linux/dos/25070.c
+ng[01;31m[KIRC[m[Kd 0.8.1 - Remote Denial of Service (2)   | linux/dos/789.c
+ng[01;31m[KIRC[m[Kd 0.8.2 - Remote Format String           | linux/remote/784.c
+Opera 5.0/5.1 - Same Origin Policy C[01;31m[Kirc[m[Kumvent | windows/remote/21156.txt
+Opera 5.12/6.0 - Frame Location Same Origin P | windows/remote/21451.txt
+Opera 7.20 - Mail Client Policy C[01;31m[Kirc[m[Kumvention | windows/remote/22951.html
+Opera 9 - [01;31m[KIRC[m[K Client Remote Denial of Service | multiple/dos/2179.c
+Opera 9 [01;31m[KIRC[m[K Client - Remote Denial of Service | multiple/dos/2180.py
+PHP 3.0.x/4.x - Move_Uploaded_File open_based | php/local/21347.php
+PHP 4.x/5.x MySQL Library - 'Safe_mode' Files | php/remote/21264.php
+PHP 4.x/5.x MySQL Library - 'Safe_mode' Files | php/remote/21265.php
+PHP 4.x/5.x MySQL Library - 'Safe_mode' Files | php/remote/21266.php
+PHP [01;31m[KIRC[m[K Bot pbot - 'eval()' Remote Code Execu | php/remote/20354.rb
+phpBB PJ[01;31m[KIRC[m[K Module 0.5 - '[01;31m[Kirc[m[K.php' Local File | php/webapps/31535.txt
+P[01;31m[Kirc[m[Kh [01;31m[KIRC[m[K 98 Client - 'Response' Remote Buffe | windows/remote/9128.py
+P[01;31m[Kirc[m[Kh [01;31m[KIRC[m[K 98 Client - Malformed Link Buffer O | unix/remote/21574.txt
+PISG 0.54 - [01;31m[KIRC[m[K Nick HTML Injection           | multiple/remote/24040.txt
+Qualcomm Eudora 4.2/4.3 - Warning Message Cir | windows/dos/19885.txt
+S[01;31m[KIRC[m[KD Server 0.5.2/0.5.3 - Operator Privilege | multiple/remote/23396.txt
+snap - seccomp BBlacklist for TIOCSTI can be  | linux/dos/46594.c
+Sn[01;31m[Kirc[m[Kd 1.3.4 - 'send_user_mode' Denial of Ser | multiple/dos/5306.txt
+Solaris 8/9 passwd - 'c[01;31m[Kirc[m[K()' Local Privilege | solaris/local/715.c
+Sun Java Virtual Machine 1.x - Slash Path Sec | multiple/dos/23276.java
+Talkative [01;31m[KIRC[m[K 0.4.4.16 - Remote Stack Overflo | windows/remote/8227.pl
+Talkative [01;31m[KIRC[m[K 0.4.4.16 - Response Buffer Over | windows/remote/16459.rb
+Trillian 0.725/0.73/0.74 - [01;31m[KIRC[m[K User Mode Nume | windows/dos/21816.c
+Trillian 0.73/0.74 - [01;31m[KIRC[m[K JOIN Buffer Overflow | windows/dos/21813.c
+Trillian 0.73/0.74 - [01;31m[KIRC[m[K PRIVMSG Buffer Overf | windows/remote/21810.c
+Trillian 0.74 - [01;31m[KIRC[m[K Oversized Data Block Buff | windows/dos/21823.c
+Trillian 0.74 - [01;31m[KIRC[m[K PART Message Denial of Se | windows/dos/21821.c
+Trillian 0.74 - [01;31m[KIRC[m[K Raw Messages Denial of Se | windows/dos/21819.c
+Trillian 0.x [01;31m[KIRC[m[K Module - Remote Buffer Overf | windows/remote/21675.pl
+Ubiquiti a[01;31m[KirC[m[Kam RTSP Service 1.1.5 - Buffer O | hardware/dos/26138.txt
+UFO: Alien Invasion 2.2.1 (OSX Snow Leopard)  | osx/remote/14272.py
+UFO: Alien Invasion [01;31m[KIRC[m[K Client (OSX) - Remote | osx/remote/16864.rb
+UFO: Alien Invasion [01;31m[KIRC[m[K Client (Windows) - Re | windows/remote/16446.rb
+Unreal[01;31m[KIRC[m[Kd 3.2.8.1 - Backdoor Command Executi | linux/remote/16922.rb
+Unreal[01;31m[KIRC[m[Kd 3.2.8.1 - Local Configuration Stac | windows/dos/18011.txt
+Unreal[01;31m[KIRC[m[Kd 3.2.8.1 - Remote Downloader/Execut | linux/remote/13853.pl
+Unreal[01;31m[KIRC[m[Kd 3.x - Remote Denial of Service     | windows/dos/27407.pl
+V[01;31m[KiRC[m[K 2.0 - JOIN Response Remote Overwrite (SE | windows/remote/4152.py
+w3tw0rk / Pitbul [01;31m[KIRC[m[K Bot - Remote Code Execut | multiple/remote/38302.rb
+w3tw0rk / Pitbull Perl [01;31m[KIRC[m[K Bot - Remote Code  | multiple/remote/36652.py
+X-Chat 1.x - CTCP Ping Remote [01;31m[KIRC[m[K Command Exe | linux/remote/21210.txt
+x10 m[01;31m[Kirc[m[Ko blogging 121 - SQL Injection        | php/webapps/12042.txt
+XChat 2.8.7b - '[01;31m[Kirc[m[Ks://' URI Command Executio | windows/remote/31909.html
+Xdh / LinuxNet Perlbot / fBot [01;31m[KIRC[m[K Bot - Remot | multiple/remote/38974.rb
+---------------------------------------------- ---------------------------------
+Shellcodes: No Results
+
+$ searchsploit ssh 4.7
+---------------------------------------------- ---------------------------------
+ Exploit Title                                |  Path
+---------------------------------------------- ---------------------------------
+Fortinet FortiGate 4.x < 5.0.7 - [01;31m[KSSH[m[K Backdoor | linux/remote/43386.py
+Open[01;31m[KSSH[m[K 2.3 < 7.7 - Username Enumeration      | linux/remote/45233.py
+Open[01;31m[KSSH[m[K 2.3 < 7.7 - Username Enumeration (PoC | linux/remote/45210.py
+Open[01;31m[KSSH[m[K < 6.6 SFTP (x64) - Command Execution  | linux_x86-64/remote/45000.c
+Open[01;31m[KSSH[m[K < 6.6 SFTP - Command Execution        | linux/remote/45001.py
+Open[01;31m[KSSH[m[K < 7.4 - 'UsePrivilegeSeparation Disab | linux/local/40962.txt
+Open[01;31m[KSSH[m[K < 7.4 - agent Protocol Arbitrary Libr | linux/remote/40963.txt
+Open[01;31m[KSSH[m[K < 7.7 - User Enumeration (2)          | linux/remote/45939.py
+---------------------------------------------- ---------------------------------
+Shellcodes: No Results
